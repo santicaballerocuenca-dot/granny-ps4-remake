@@ -1,0 +1,9 @@
+.toolchain/
+build/
+*.o
+*.elf
+*.oelf
+*.pkg
+*.gp4
+*.tar.gz
+*.exe

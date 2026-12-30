@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Granny: PS4 Remake — Descarga Oficial (.pkg)</title>
+  <link rel="icon" type="image/png" href="assets/icon0.png" />
+  <style>
+    :root {
+      --bg: #0b0709;
+      --panel: #160c10;
+      --panel-border: #4a151c;
+      --crimson: #e0242c;
+      --crimson-glow: rgba(224, 36, 44, 0.35);
+      --text: #f3ecee;
+      --muted: #b5a3a8;
+      --ps-blue: #6fa8ff;
+      --ps-red: #ff5c5c;
+      --ps-pink: #eb78dc;
+      --ps-green: #46e1a0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #280a0f 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+    .hero {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--panel-border);
+      background: linear-gradient(135deg, rgba(22, 8, 12, 0.92), rgba(45, 8, 14, 0.85)),
+                  url('assets/pic1.png') center/cover no-repeat;
+      padding: 44px 36px;
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 32px;
+      align-items: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+    .hero-icon {
+      width: 200px;
+      height: 200px;
+      border-radius: 16px;
+      border: 2px solid var(--crimson);
+      box-shadow: 0 12px 32px var(--crimson-glow);
+      object-fit: cover;
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .badge {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(224, 36, 44, 0.18);
+      border: 1px solid rgba(224, 36, 44, 0.5);
+      color: #ffd0d3;
+      text-transform: uppercase;
+    }
+    h1 {
+      font-size: clamp(2rem, 4.2vw, 3.1rem);
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 10px;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.7);
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 24px;
+      max-width: 640px;
+    }
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+    .btn-download {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 15px 28px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #e5252d, #a51118);
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.05rem;
+      text-decoration: none;
+      box-shadow: 0 10px 28px var(--crimson-glow);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn-download:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(224, 36, 44, 0.55);
+    }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 20px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: var(--text);
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.15s ease;
+    }
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+    .meta-strip {
+      margin-top: 16px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .meta-strip code {
+      background: rgba(0, 0, 0, 0.45);
+      padding: 2px 7px;
+      border-radius: 6px;
+      color: #ffd9dc;
+    }
+
+    h2 {
+      font-size: 1.6rem;
+      margin: 44px 0 18px;
+      padding-left: 12px;
+      border-left: 4px solid var(--crimson);
+    }
+    .grid-modes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+    .card p {
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+
+    .controls-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .controls-table th, .controls-table td {
+      padding: 12px 16px;
+      text-align: left;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 0.95rem;
+    }
+    .controls-table th {
+      background: rgba(224, 36, 44, 0.14);
+      color: #ffd6d8;
+      font-weight: 700;
+    }
+    .ps-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 28px;
+      padding: 0 8px;
+      border-radius: 999px;
+      background: #1a1d24;
+      border: 1px solid #4c5261;
+      font-weight: 800;
+      font-size: 0.85rem;
+      margin-right: 6px;
+    }
+    .ps-x { color: var(--ps-blue); }
+    .ps-o { color: var(--ps-red); }
+    .ps-sq { color: var(--ps-pink); }
+    .ps-tr { color: var(--ps-green); }
+    .ps-sh { border-radius: 6px; color: #fff; font-size: 0.78rem; }
+
+    .steps {
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      border-radius: 14px;
+      padding: 22px 26px;
+    }
+    .steps ol {
+      padding-left: 20px;
+      display: grid;
+      gap: 10px;
+      color: var(--muted);
+    }
+    .steps strong { color: var(--text); }
+
+    footer {
+      margin-top: 52px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 22px;
+    }
+    footer a { color: #ff8f94; text-decoration: none; }
+
+    @media (max-width: 720px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 28px 20px;
+      }
+      .hero-icon { margin: 0 auto; width: 160px; height: 160px; }
+      .badge-row, .cta-group { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section class="hero">
+      <img src="assets/icon0.png" alt="Granny: PS4 Remake Icon" class="hero-icon" />
+      <div>
+        <div class="badge-row">
+          <span class="badge">PlayStation 4 (.pkg)</span>
+          <span class="badge">1–4 Jugadores Split-Screen</span>
+          <span class="badge">1080p • 60 FPS</span>
+          <span class="badge">OpenOrbis C++</span>
+        </div>
+        <h1>Granny: PS4 Remake</h1>
+        <p class="subtitle">
+          Versión nativa para PlayStation 4 con multijugador local en pantalla dividida de hasta 4 DualShock 4,
+          iconos gráficos de PS4, 5 modos de juego y dificultad escalable.
+        </p>
+        <div class="cta-group">
+          <a class="btn-download" href="https://github.com/santicaballerocuenca-dot/granny-ps4-remake/releases/latest/download/Granny_PS4_Remake.pkg">
+            ⬇ Descargar Granny_PS4_Remake.pkg (6.3 MB)
+          </a>
+          <a class="btn-secondary" href="https://github.com/santicaballerocuenca-dot/granny-ps4-remake" target="_blank" rel="noopener">
+            Ver código en GitHub
+          </a>
+        </div>
+        <div class="meta-strip">
+          Versión <code>v1.0.0</code> • Title ID <code>GRNY00001</code> • Content ID <code>IV0000-GRNY00001_00-GRANNYPS4REMAKE0</code>
+        </div>
+      </div>
+    </section>
+
+    <h2>5 Modos de Juego Incluidos</h2>
+    <div class="grid-modes">
+      <div class="card">
+        <h3>1. Modo Normal (Co-op 5 Días)</h3>
+        <p>1 a 4 jugadores cooperan para encontrar las llaves y abrir la puerta norte. Si caes, un compañero puede reanimarte con <strong>✕</strong>.</p>
+      </div>
+      <div class="card">
+        <h3>2. Modo Speedrun (Casa Sola 1–4P)</h3>
+        <p>Cada jugador tiene su propia casa aislada y su propia Granny IA independiente con cronómetro global. ¡El primero en escapar gana!</p>
+      </div>
+      <div class="card">
+        <h3>3. Modo Infección (1 Día + IA)</h3>
+        <p>1 solo día. Todos empiezan como supervivientes contra Granny IA; si mueres te conviertes en otra Granny controlada por jugador.</p>
+      </div>
+      <div class="card">
+        <h3>4. Infección con Jugador (1 Día)</h3>
+        <p>1 jugador (aleatorio o elegido) empieza directamente como Granny. Cada víctima atrapada se une a las Grannys hasta que no quede nadie.</p>
+      </div>
+      <div class="card">
+        <h3>5. Modo Jugador (1 Granny vs 3)</h3>
+        <p>Asimétrico con sistema de 5 días: 1 jugador controla a Granny (bate + trampas de oso + stuns por dificultad) contra hasta 3 supervivientes.</p>
+      </div>
+      <div class="card">
+        <h3>Dificultad y Stuns Universales</h3>
+        <p><strong>Easy / Normal / Hard / Extreme</strong> ajustan tanto la velocidad de todas las Grannys (IA y jugador) como el tiempo de stuneo (120s / 60s / 30s / 15s).</p>
+      </div>
+    </div>
+
+    <h2>Controles DualShock 4</h2>
+    <table class="controls-table">
+      <thead>
+        <tr>
+          <th>Botón PS4</th>
+          <th>Superviviente</th>
+          <th>Jugador Granny</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="ps-btn ps-x">✕</span> Cruz</td>
+          <td>Interactuar / Puertas / Recoger / Reanimar</td>
+          <td>Atacar con bate</td>
+        </tr>
+        <tr>
+          <td><span class="ps-btn ps-o">○</span> Círculo</td>
+          <td>Agacharse</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td><span class="ps-btn ps-sq">□</span> Cuadrado</td>
+          <td>Soltar objeto</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td><span class="ps-btn ps-tr">△</span> Triángulo</td>
+          <td>Esconderse en armario / Cambiar modo en menú</td>
+          <td>Colocar Trampa de Oso</td>
+        </tr>
+        <tr>
+          <td><span class="ps-btn ps-sh">L1</span></td>
+          <td>Mantener para soltarse de Trampa de Oso</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td><span class="ps-btn ps-sh">R2</span> <span class="ps-btn ps-sh">R1</span></td>
+          <td>Disparar Escopeta / Ballesta (Stun a cualquier Granny)</td>
+          <td>Atacar con bate</td>
+        </tr>
+        <tr>
+          <td><span class="ps-btn ps-sh">L2</span> <span class="ps-btn ps-sh">L3</span></td>
+          <td>Correr</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td><span class="ps-btn ps-sh">OPTIONS</span></td>
+          <td>Pausa / Unirse en partida (P2–P4)</td>
+          <td>Pausa</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Cómo instalar en PS4</h2>
+    <div class="steps">
+      <ol>
+        <li>Descarga <strong>Granny_PS4_Remake.pkg</strong> usando el botón superior.</li>
+        <li>Copia el archivo <code>.pkg</code> a la raíz de una memoria USB formateada en <strong>exFAT</strong>.</li>
+        <li>Conecta el USB a tu PlayStation 4 (con GoldHEN / Debug Settings habilitado).</li>
+        <li>Ve a <strong>Debug Settings → Game → Package Installer</strong> e instala <strong>Granny_PS4_Remake.pkg</strong>.</li>
+        <li>¡Conecta de 1 a 4 mandos DualShock 4 y juega!</li>
+      </ol>
+    </div>
+
+    <footer>
+      Compilado con <a href="https://github.com/OpenOrbis/OpenOrbis-PS4-Toolchain" target="_blank" rel="noopener">OpenOrbis PS4 Toolchain</a> •
+      <a href="https://github.com/santicaballerocuenca-dot/granny-ps4-remake/releases" target="_blank" rel="noopener">Todas las versiones</a>
+    </footer>
+  </div>
+</body>
+</html>
